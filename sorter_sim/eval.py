@@ -20,7 +20,7 @@ TASK = "Put the block into the matching hole of the shape sorter"
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("ckpt", nargs="?", default="outputs/train/act-aloha-sorter-v3/checkpoints/100000/pretrained_model")
+    p.add_argument("ckpt", nargs="?", default="outputs/train/act-aloha-sorter-v3/checkpoints/150000/pretrained_model")
     p.add_argument("-n", type=int, default=30)
     p.add_argument("--seed", type=int, default=1000)
     p.add_argument("--steps", type=int, default=420)

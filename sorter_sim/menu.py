@@ -14,6 +14,7 @@ MODELS = [
     ("Vega 2.5", "Vega-2.5", "act-aloha-sorter-v2/checkpoints/150000", "73%"),
     ("Ikar 2.6", "Ikar-2.6", "act-aloha-sorter-v2/checkpoints/200000", "65%"),
     ("Polaris 3.0", "Polaris-3.0", "act-aloha-sorter-v3/checkpoints/100000", "92%"),
+    ("Polaris 3.5", "Polaris-3.5", "act-aloha-sorter-v3/checkpoints/150000", "96%"),
 ]
 
 

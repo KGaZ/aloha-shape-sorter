@@ -37,6 +37,7 @@ Menu pokazuje modele i to, czy są już pobrane. Wybrany model pobiera się z Hu
 | [Vega 2.5](https://huggingface.co/Jakgal9/Vega-2.5) | najlepszy checkpoint v2 | 73% |
 | [Ikar 2.6](https://huggingface.co/Jakgal9/Ikar-2.6) | przykład przeuczenia | 65% |
 | [Polaris 3.0](https://huggingface.co/Jakgal9/Polaris-3.0) | ekspert ze sprzężeniem zwrotnym, DART, 224 px | 92% (Lens 96%) |
+| [Polaris 3.5](https://huggingface.co/Jakgal9/Polaris-3.5) | Polaris 3.0 trenowany dalej (150k kroków), model końcowy | 96% |
 
 ## Struktura
 

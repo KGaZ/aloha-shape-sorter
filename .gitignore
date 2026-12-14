@@ -8,3 +8,4 @@ modele/
 .venv/
 __pycache__/
 typings/
+assets/menagerie/aloha/sorter_luz*.xml
