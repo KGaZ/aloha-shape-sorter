@@ -1,0 +1,105 @@
+import os
+import random
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+MODELE = ROOT / "modele"
+HF_USER = "Jakgal9"
+
+MODELS = [
+    ("Luna 1.0", "Luna-1.0", "act-aloha-sorter/checkpoints/040000", "53%"),
+    ("Vega 2.0", "Vega-2.0", "act-aloha-sorter-v2/checkpoints/100000", "60%"),
+    ("Vega 2.5", "Vega-2.5", "act-aloha-sorter-v2/checkpoints/150000", "73%"),
+    ("Ikar 2.6", "Ikar-2.6", "act-aloha-sorter-v2/checkpoints/200000", "65%"),
+    ("Polaris 3.0", "Polaris-3.0", "act-aloha-sorter-v3/checkpoints/100000", "92%"),
+]
+
+
+def lokalnie(repo, run):
+    p = ROOT / "outputs/train" / run / "pretrained_model"
+    if (p / "model.safetensors").exists():
+        return p
+    p = MODELE / repo
+    if (p / "model.safetensors").exists():
+        return p
+    return None
+
+
+def pobierz(repo):
+    from huggingface_hub import snapshot_download
+
+    print(f"pobieranie {HF_USER}/{repo} (ok. 200 MB)...")
+    snapshot_download(f"{HF_USER}/{repo}", local_dir=MODELE / repo)
+    return MODELE / repo
+
+
+def pytanie(txt, domyslnie):
+    a = input(f"{txt} [{domyslnie}]: ").strip()
+    return a or domyslnie
+
+
+def tabelka():
+    print()
+    print("Sorter ksztaltow - ACT na ALOHA")
+    print()
+    print(f"  {'nr':3s} {'model':13s} {'wynik':6s} lokalnie")
+    for i, (nazwa, repo, run, wynik) in enumerate(MODELS, 1):
+        print(f"  {i:<3d} {nazwa:13s} {wynik:6s} {'tak' if lokalnie(repo, run) else 'nie'}")
+    print()
+    print("  wynik = skutecznosc na 3,5 mm luzu (60-90 prob)")
+    print()
+
+
+def python_do_podgladu():
+    if sys.platform != "darwin":
+        return sys.executable
+    mj = Path(sys.executable).with_name("mjpython")
+    return str(mj) if mj.exists() else None
+
+
+def uruchom(ckpt, lens, n, podglad):
+    exe = sys.executable
+    if podglad:
+        exe = python_do_podgladu()
+        if exe is None:
+            print("brak mjpython, odpalam bez podgladu")
+            exe, podglad = sys.executable, False
+    seed = random.randint(0, 99999)
+    cmd = [exe, "-m", "sorter_sim.eval", str(ckpt), "-n", str(n), "--seed", str(seed)]
+    if podglad:
+        cmd.append("--show")
+    if lens:
+        cmd += ["--ensemble", "0.01"]
+    print(f"seed {seed}")
+    env = dict(os.environ, PYTORCH_ENABLE_MPS_FALLBACK="1")
+    subprocess.run(cmd, cwd=ROOT, env=env)
+
+
+def main():
+    while True:
+        tabelka()
+        a = input("wybierz model (q - wyjscie): ").strip().lower()
+        if a in ("q", "exit", ""):
+            return
+        if not a.isdigit() or not 1 <= int(a) <= len(MODELS):
+            print("nie ma takiego numeru")
+            continue
+        nazwa, repo, run, _ = MODELS[int(a) - 1]
+        ckpt = lokalnie(repo, run)
+        if ckpt is None:
+            if pytanie(f"{nazwa} nie jest pobrany, pobrac z Hugging Face? t/n", "t").lower() != "t":
+                continue
+            ckpt = pobierz(repo)
+        lens = pytanie("tryb: 1 zwykly, 2 Lens (temporal ensembling)", "1") == "2"
+        n = pytanie("ile prob", "15")
+        n = int(n) if n.isdigit() else 15
+        podglad = pytanie("podglad 3D? t/n", "t").lower() == "t"
+        print(f"\n{nazwa}{' Lens' if lens else ''}, {n} prob\n")
+        uruchom(ckpt, lens, n, podglad)
+        input("\nenter - powrot do menu")
+
+
+if __name__ == "__main__":
+    main()

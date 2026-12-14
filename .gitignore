@@ -1,0 +1,10 @@
+assets/*
+!assets/menagerie/
+assets/menagerie/*
+!assets/menagerie/LICENSE
+!assets/menagerie/aloha/
+outputs/
+modele/
+.venv/
+__pycache__/
+typings/

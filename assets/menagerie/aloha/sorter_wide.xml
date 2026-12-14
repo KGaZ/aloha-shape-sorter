@@ -1,0 +1,305 @@
+<mujoco model="sorter">
+  <include file="scene.xml"/>
+
+  <asset>
+    <material name="box" rgba="0.55 0.38 0.22 1"/>
+    <material name="lid" rgba="0.2 0.7 0.3 1"/>
+  </asset>
+
+  <worldbody>
+    <camera name="front" pos="-0.15 -0.55 0.45" xyaxes="1 0 0 0 0.633 0.774" fovy="50"/>
+
+    <body name="sorter" pos="-0.05 0.0 0" quat="0.7071068 0 0 0.7071068">
+      <geom name="wall_n" type="box" size="0.1000 0.0030 0.0250" pos="0 0.0470 0.0250" material="box"/>
+      <geom name="wall_s" type="box" size="0.1000 0.0030 0.0250" pos="0 -0.0470 0.0250" material="box"/>
+      <geom name="wall_e" type="box" size="0.0030 0.0500 0.0250" pos="0.0970 0 0.0250" material="box"/>
+      <geom name="wall_w" type="box" size="0.0030 0.0500 0.0250" pos="-0.0970 0 0.0250" material="box"/>
+      <geom name="lid0" type="box" size="0.0940 0.0005 0.0030" pos="0.0000 -0.0435 0.0470" material="lid"/>
+      <geom name="lid1" type="box" size="0.0940 0.0005 0.0030" pos="0.0000 -0.0425 0.0470" material="lid"/>
+      <geom name="lid2" type="box" size="0.0940 0.0005 0.0030" pos="0.0000 -0.0415 0.0470" material="lid"/>
+      <geom name="lid3" type="box" size="0.0940 0.0005 0.0030" pos="0.0000 -0.0405 0.0470" material="lid"/>
+      <geom name="lid4" type="box" size="0.0940 0.0005 0.0030" pos="0.0000 -0.0395 0.0470" material="lid"/>
+      <geom name="lid5" type="box" size="0.0940 0.0005 0.0030" pos="0.0000 -0.0385 0.0470" material="lid"/>
+      <geom name="lid6" type="box" size="0.0940 0.0005 0.0030" pos="0.0000 -0.0375 0.0470" material="lid"/>
+      <geom name="lid7" type="box" size="0.0703 0.0005 0.0030" pos="-0.0238 -0.0365 0.0470" material="lid"/>
+      <geom name="lid8" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0365 0.0470" material="lid"/>
+      <geom name="lid9" type="box" size="0.0703 0.0005 0.0030" pos="-0.0238 -0.0355 0.0470" material="lid"/>
+      <geom name="lid10" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0355 0.0470" material="lid"/>
+      <geom name="lid11" type="box" size="0.0703 0.0005 0.0030" pos="-0.0238 -0.0345 0.0470" material="lid"/>
+      <geom name="lid12" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0345 0.0470" material="lid"/>
+      <geom name="lid13" type="box" size="0.0703 0.0005 0.0030" pos="-0.0238 -0.0335 0.0470" material="lid"/>
+      <geom name="lid14" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0335 0.0470" material="lid"/>
+      <geom name="lid15" type="box" size="0.0703 0.0005 0.0030" pos="-0.0238 -0.0325 0.0470" material="lid"/>
+      <geom name="lid16" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0325 0.0470" material="lid"/>
+      <geom name="lid17" type="box" size="0.0703 0.0005 0.0030" pos="-0.0238 -0.0315 0.0470" material="lid"/>
+      <geom name="lid18" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0315 0.0470" material="lid"/>
+      <geom name="lid19" type="box" size="0.0703 0.0005 0.0030" pos="-0.0238 -0.0305 0.0470" material="lid"/>
+      <geom name="lid20" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0305 0.0470" material="lid"/>
+      <geom name="lid21" type="box" size="0.0703 0.0005 0.0030" pos="-0.0238 -0.0295 0.0470" material="lid"/>
+      <geom name="lid22" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0295 0.0470" material="lid"/>
+      <geom name="lid23" type="box" size="0.0703 0.0005 0.0030" pos="-0.0238 -0.0285 0.0470" material="lid"/>
+      <geom name="lid24" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0285 0.0470" material="lid"/>
+      <geom name="lid25" type="box" size="0.0154 0.0005 0.0030" pos="-0.0786 -0.0275 0.0470" material="lid"/>
+      <geom name="lid26" type="box" size="0.0496 0.0005 0.0030" pos="-0.0031 -0.0275 0.0470" material="lid"/>
+      <geom name="lid27" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0275 0.0470" material="lid"/>
+      <geom name="lid28" type="box" size="0.0135 0.0005 0.0030" pos="-0.0805 -0.0265 0.0470" material="lid"/>
+      <geom name="lid29" type="box" size="0.0477 0.0005 0.0030" pos="-0.0012 -0.0265 0.0470" material="lid"/>
+      <geom name="lid30" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0265 0.0470" material="lid"/>
+      <geom name="lid31" type="box" size="0.0122 0.0005 0.0030" pos="-0.0818 -0.0255 0.0470" material="lid"/>
+      <geom name="lid32" type="box" size="0.0465 0.0005 0.0030" pos="0.0000 -0.0255 0.0470" material="lid"/>
+      <geom name="lid33" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0255 0.0470" material="lid"/>
+      <geom name="lid34" type="box" size="0.0112 0.0005 0.0030" pos="-0.0828 -0.0245 0.0470" material="lid"/>
+      <geom name="lid35" type="box" size="0.0140 0.0005 0.0030" pos="-0.0305 -0.0245 0.0470" material="lid"/>
+      <geom name="lid36" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 -0.0245 0.0470" material="lid"/>
+      <geom name="lid37" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0245 0.0470" material="lid"/>
+      <geom name="lid38" type="box" size="0.0104 0.0005 0.0030" pos="-0.0836 -0.0235 0.0470" material="lid"/>
+      <geom name="lid39" type="box" size="0.0131 0.0005 0.0030" pos="-0.0296 -0.0235 0.0470" material="lid"/>
+      <geom name="lid40" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 -0.0235 0.0470" material="lid"/>
+      <geom name="lid41" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0235 0.0470" material="lid"/>
+      <geom name="lid42" type="box" size="0.0097 0.0005 0.0030" pos="-0.0843 -0.0225 0.0470" material="lid"/>
+      <geom name="lid43" type="box" size="0.0124 0.0005 0.0030" pos="-0.0289 -0.0225 0.0470" material="lid"/>
+      <geom name="lid44" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 -0.0225 0.0470" material="lid"/>
+      <geom name="lid45" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0225 0.0470" material="lid"/>
+      <geom name="lid46" type="box" size="0.0090 0.0005 0.0030" pos="-0.0850 -0.0215 0.0470" material="lid"/>
+      <geom name="lid47" type="box" size="0.0118 0.0005 0.0030" pos="-0.0283 -0.0215 0.0470" material="lid"/>
+      <geom name="lid48" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 -0.0215 0.0470" material="lid"/>
+      <geom name="lid49" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0215 0.0470" material="lid"/>
+      <geom name="lid50" type="box" size="0.0085 0.0005 0.0030" pos="-0.0855 -0.0205 0.0470" material="lid"/>
+      <geom name="lid51" type="box" size="0.0112 0.0005 0.0030" pos="-0.0277 -0.0205 0.0470" material="lid"/>
+      <geom name="lid52" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 -0.0205 0.0470" material="lid"/>
+      <geom name="lid53" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0205 0.0470" material="lid"/>
+      <geom name="lid54" type="box" size="0.0080 0.0005 0.0030" pos="-0.0860 -0.0195 0.0470" material="lid"/>
+      <geom name="lid55" type="box" size="0.0107 0.0005 0.0030" pos="-0.0272 -0.0195 0.0470" material="lid"/>
+      <geom name="lid56" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 -0.0195 0.0470" material="lid"/>
+      <geom name="lid57" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0195 0.0470" material="lid"/>
+      <geom name="lid58" type="box" size="0.0075 0.0005 0.0030" pos="-0.0865 -0.0185 0.0470" material="lid"/>
+      <geom name="lid59" type="box" size="0.0102 0.0005 0.0030" pos="-0.0267 -0.0185 0.0470" material="lid"/>
+      <geom name="lid60" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 -0.0185 0.0470" material="lid"/>
+      <geom name="lid61" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0185 0.0470" material="lid"/>
+      <geom name="lid62" type="box" size="0.0071 0.0005 0.0030" pos="-0.0869 -0.0175 0.0470" material="lid"/>
+      <geom name="lid63" type="box" size="0.0098 0.0005 0.0030" pos="-0.0263 -0.0175 0.0470" material="lid"/>
+      <geom name="lid64" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 -0.0175 0.0470" material="lid"/>
+      <geom name="lid65" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0175 0.0470" material="lid"/>
+      <geom name="lid66" type="box" size="0.0067 0.0005 0.0030" pos="-0.0873 -0.0165 0.0470" material="lid"/>
+      <geom name="lid67" type="box" size="0.0094 0.0005 0.0030" pos="-0.0259 -0.0165 0.0470" material="lid"/>
+      <geom name="lid68" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 -0.0165 0.0470" material="lid"/>
+      <geom name="lid69" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0165 0.0470" material="lid"/>
+      <geom name="lid70" type="box" size="0.0063 0.0005 0.0030" pos="-0.0877 -0.0155 0.0470" material="lid"/>
+      <geom name="lid71" type="box" size="0.0091 0.0005 0.0030" pos="-0.0256 -0.0155 0.0470" material="lid"/>
+      <geom name="lid72" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 -0.0155 0.0470" material="lid"/>
+      <geom name="lid73" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0155 0.0470" material="lid"/>
+      <geom name="lid74" type="box" size="0.0060 0.0005 0.0030" pos="-0.0880 -0.0145 0.0470" material="lid"/>
+      <geom name="lid75" type="box" size="0.0088 0.0005 0.0030" pos="-0.0253 -0.0145 0.0470" material="lid"/>
+      <geom name="lid76" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 -0.0145 0.0470" material="lid"/>
+      <geom name="lid77" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0145 0.0470" material="lid"/>
+      <geom name="lid78" type="box" size="0.0057 0.0005 0.0030" pos="-0.0883 -0.0135 0.0470" material="lid"/>
+      <geom name="lid79" type="box" size="0.0085 0.0005 0.0030" pos="-0.0250 -0.0135 0.0470" material="lid"/>
+      <geom name="lid80" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 -0.0135 0.0470" material="lid"/>
+      <geom name="lid81" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0135 0.0470" material="lid"/>
+      <geom name="lid82" type="box" size="0.0055 0.0005 0.0030" pos="-0.0885 -0.0125 0.0470" material="lid"/>
+      <geom name="lid83" type="box" size="0.0082 0.0005 0.0030" pos="-0.0247 -0.0125 0.0470" material="lid"/>
+      <geom name="lid84" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 -0.0125 0.0470" material="lid"/>
+      <geom name="lid85" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0125 0.0470" material="lid"/>
+      <geom name="lid86" type="box" size="0.0052 0.0005 0.0030" pos="-0.0888 -0.0115 0.0470" material="lid"/>
+      <geom name="lid87" type="box" size="0.0080 0.0005 0.0030" pos="-0.0245 -0.0115 0.0470" material="lid"/>
+      <geom name="lid88" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 -0.0115 0.0470" material="lid"/>
+      <geom name="lid89" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0115 0.0470" material="lid"/>
+      <geom name="lid90" type="box" size="0.0050 0.0005 0.0030" pos="-0.0890 -0.0105 0.0470" material="lid"/>
+      <geom name="lid91" type="box" size="0.0078 0.0005 0.0030" pos="-0.0243 -0.0105 0.0470" material="lid"/>
+      <geom name="lid92" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 -0.0105 0.0470" material="lid"/>
+      <geom name="lid93" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0105 0.0470" material="lid"/>
+      <geom name="lid94" type="box" size="0.0048 0.0005 0.0030" pos="-0.0892 -0.0095 0.0470" material="lid"/>
+      <geom name="lid95" type="box" size="0.0076 0.0005 0.0030" pos="-0.0241 -0.0095 0.0470" material="lid"/>
+      <geom name="lid96" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 -0.0095 0.0470" material="lid"/>
+      <geom name="lid97" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0095 0.0470" material="lid"/>
+      <geom name="lid98" type="box" size="0.0047 0.0005 0.0030" pos="-0.0893 -0.0085 0.0470" material="lid"/>
+      <geom name="lid99" type="box" size="0.0074 0.0005 0.0030" pos="-0.0239 -0.0085 0.0470" material="lid"/>
+      <geom name="lid100" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 -0.0085 0.0470" material="lid"/>
+      <geom name="lid101" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0085 0.0470" material="lid"/>
+      <geom name="lid102" type="box" size="0.0045 0.0005 0.0030" pos="-0.0895 -0.0075 0.0470" material="lid"/>
+      <geom name="lid103" type="box" size="0.0073 0.0005 0.0030" pos="-0.0238 -0.0075 0.0470" material="lid"/>
+      <geom name="lid104" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 -0.0075 0.0470" material="lid"/>
+      <geom name="lid105" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0075 0.0470" material="lid"/>
+      <geom name="lid106" type="box" size="0.0044 0.0005 0.0030" pos="-0.0896 -0.0065 0.0470" material="lid"/>
+      <geom name="lid107" type="box" size="0.0071 0.0005 0.0030" pos="-0.0236 -0.0065 0.0470" material="lid"/>
+      <geom name="lid108" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 -0.0065 0.0470" material="lid"/>
+      <geom name="lid109" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0065 0.0470" material="lid"/>
+      <geom name="lid110" type="box" size="0.0043 0.0005 0.0030" pos="-0.0897 -0.0055 0.0470" material="lid"/>
+      <geom name="lid111" type="box" size="0.0070 0.0005 0.0030" pos="-0.0235 -0.0055 0.0470" material="lid"/>
+      <geom name="lid112" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 -0.0055 0.0470" material="lid"/>
+      <geom name="lid113" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0055 0.0470" material="lid"/>
+      <geom name="lid114" type="box" size="0.0042 0.0005 0.0030" pos="-0.0898 -0.0045 0.0470" material="lid"/>
+      <geom name="lid115" type="box" size="0.0069 0.0005 0.0030" pos="-0.0234 -0.0045 0.0470" material="lid"/>
+      <geom name="lid116" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 -0.0045 0.0470" material="lid"/>
+      <geom name="lid117" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0045 0.0470" material="lid"/>
+      <geom name="lid118" type="box" size="0.0041 0.0005 0.0030" pos="-0.0899 -0.0035 0.0470" material="lid"/>
+      <geom name="lid119" type="box" size="0.0069 0.0005 0.0030" pos="-0.0234 -0.0035 0.0470" material="lid"/>
+      <geom name="lid120" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 -0.0035 0.0470" material="lid"/>
+      <geom name="lid121" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0035 0.0470" material="lid"/>
+      <geom name="lid122" type="box" size="0.0041 0.0005 0.0030" pos="-0.0899 -0.0025 0.0470" material="lid"/>
+      <geom name="lid123" type="box" size="0.0068 0.0005 0.0030" pos="-0.0233 -0.0025 0.0470" material="lid"/>
+      <geom name="lid124" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 -0.0025 0.0470" material="lid"/>
+      <geom name="lid125" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0025 0.0470" material="lid"/>
+      <geom name="lid126" type="box" size="0.0040 0.0005 0.0030" pos="-0.0900 -0.0015 0.0470" material="lid"/>
+      <geom name="lid127" type="box" size="0.0068 0.0005 0.0030" pos="-0.0233 -0.0015 0.0470" material="lid"/>
+      <geom name="lid128" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 -0.0015 0.0470" material="lid"/>
+      <geom name="lid129" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0015 0.0470" material="lid"/>
+      <geom name="lid130" type="box" size="0.0040 0.0005 0.0030" pos="-0.0900 -0.0005 0.0470" material="lid"/>
+      <geom name="lid131" type="box" size="0.0068 0.0005 0.0030" pos="-0.0233 -0.0005 0.0470" material="lid"/>
+      <geom name="lid132" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 -0.0005 0.0470" material="lid"/>
+      <geom name="lid133" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 -0.0005 0.0470" material="lid"/>
+      <geom name="lid134" type="box" size="0.0040 0.0005 0.0030" pos="-0.0900 0.0005 0.0470" material="lid"/>
+      <geom name="lid135" type="box" size="0.0068 0.0005 0.0030" pos="-0.0233 0.0005 0.0470" material="lid"/>
+      <geom name="lid136" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 0.0005 0.0470" material="lid"/>
+      <geom name="lid137" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0005 0.0470" material="lid"/>
+      <geom name="lid138" type="box" size="0.0040 0.0005 0.0030" pos="-0.0900 0.0015 0.0470" material="lid"/>
+      <geom name="lid139" type="box" size="0.0068 0.0005 0.0030" pos="-0.0233 0.0015 0.0470" material="lid"/>
+      <geom name="lid140" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 0.0015 0.0470" material="lid"/>
+      <geom name="lid141" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0015 0.0470" material="lid"/>
+      <geom name="lid142" type="box" size="0.0041 0.0005 0.0030" pos="-0.0899 0.0025 0.0470" material="lid"/>
+      <geom name="lid143" type="box" size="0.0068 0.0005 0.0030" pos="-0.0233 0.0025 0.0470" material="lid"/>
+      <geom name="lid144" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 0.0025 0.0470" material="lid"/>
+      <geom name="lid145" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0025 0.0470" material="lid"/>
+      <geom name="lid146" type="box" size="0.0041 0.0005 0.0030" pos="-0.0899 0.0035 0.0470" material="lid"/>
+      <geom name="lid147" type="box" size="0.0069 0.0005 0.0030" pos="-0.0234 0.0035 0.0470" material="lid"/>
+      <geom name="lid148" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 0.0035 0.0470" material="lid"/>
+      <geom name="lid149" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0035 0.0470" material="lid"/>
+      <geom name="lid150" type="box" size="0.0042 0.0005 0.0030" pos="-0.0898 0.0045 0.0470" material="lid"/>
+      <geom name="lid151" type="box" size="0.0069 0.0005 0.0030" pos="-0.0234 0.0045 0.0470" material="lid"/>
+      <geom name="lid152" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 0.0045 0.0470" material="lid"/>
+      <geom name="lid153" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0045 0.0470" material="lid"/>
+      <geom name="lid154" type="box" size="0.0043 0.0005 0.0030" pos="-0.0897 0.0055 0.0470" material="lid"/>
+      <geom name="lid155" type="box" size="0.0070 0.0005 0.0030" pos="-0.0235 0.0055 0.0470" material="lid"/>
+      <geom name="lid156" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 0.0055 0.0470" material="lid"/>
+      <geom name="lid157" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0055 0.0470" material="lid"/>
+      <geom name="lid158" type="box" size="0.0044 0.0005 0.0030" pos="-0.0896 0.0065 0.0470" material="lid"/>
+      <geom name="lid159" type="box" size="0.0071 0.0005 0.0030" pos="-0.0236 0.0065 0.0470" material="lid"/>
+      <geom name="lid160" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 0.0065 0.0470" material="lid"/>
+      <geom name="lid161" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0065 0.0470" material="lid"/>
+      <geom name="lid162" type="box" size="0.0045 0.0005 0.0030" pos="-0.0895 0.0075 0.0470" material="lid"/>
+      <geom name="lid163" type="box" size="0.0073 0.0005 0.0030" pos="-0.0238 0.0075 0.0470" material="lid"/>
+      <geom name="lid164" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 0.0075 0.0470" material="lid"/>
+      <geom name="lid165" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0075 0.0470" material="lid"/>
+      <geom name="lid166" type="box" size="0.0047 0.0005 0.0030" pos="-0.0893 0.0085 0.0470" material="lid"/>
+      <geom name="lid167" type="box" size="0.0074 0.0005 0.0030" pos="-0.0239 0.0085 0.0470" material="lid"/>
+      <geom name="lid168" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 0.0085 0.0470" material="lid"/>
+      <geom name="lid169" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0085 0.0470" material="lid"/>
+      <geom name="lid170" type="box" size="0.0048 0.0005 0.0030" pos="-0.0892 0.0095 0.0470" material="lid"/>
+      <geom name="lid171" type="box" size="0.0076 0.0005 0.0030" pos="-0.0241 0.0095 0.0470" material="lid"/>
+      <geom name="lid172" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 0.0095 0.0470" material="lid"/>
+      <geom name="lid173" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0095 0.0470" material="lid"/>
+      <geom name="lid174" type="box" size="0.0050 0.0005 0.0030" pos="-0.0890 0.0105 0.0470" material="lid"/>
+      <geom name="lid175" type="box" size="0.0078 0.0005 0.0030" pos="-0.0243 0.0105 0.0470" material="lid"/>
+      <geom name="lid176" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 0.0105 0.0470" material="lid"/>
+      <geom name="lid177" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0105 0.0470" material="lid"/>
+      <geom name="lid178" type="box" size="0.0052 0.0005 0.0030" pos="-0.0888 0.0115 0.0470" material="lid"/>
+      <geom name="lid179" type="box" size="0.0080 0.0005 0.0030" pos="-0.0245 0.0115 0.0470" material="lid"/>
+      <geom name="lid180" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 0.0115 0.0470" material="lid"/>
+      <geom name="lid181" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0115 0.0470" material="lid"/>
+      <geom name="lid182" type="box" size="0.0055 0.0005 0.0030" pos="-0.0885 0.0125 0.0470" material="lid"/>
+      <geom name="lid183" type="box" size="0.0082 0.0005 0.0030" pos="-0.0247 0.0125 0.0470" material="lid"/>
+      <geom name="lid184" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 0.0125 0.0470" material="lid"/>
+      <geom name="lid185" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0125 0.0470" material="lid"/>
+      <geom name="lid186" type="box" size="0.0057 0.0005 0.0030" pos="-0.0883 0.0135 0.0470" material="lid"/>
+      <geom name="lid187" type="box" size="0.0085 0.0005 0.0030" pos="-0.0250 0.0135 0.0470" material="lid"/>
+      <geom name="lid188" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 0.0135 0.0470" material="lid"/>
+      <geom name="lid189" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0135 0.0470" material="lid"/>
+      <geom name="lid190" type="box" size="0.0060 0.0005 0.0030" pos="-0.0880 0.0145 0.0470" material="lid"/>
+      <geom name="lid191" type="box" size="0.0088 0.0005 0.0030" pos="-0.0253 0.0145 0.0470" material="lid"/>
+      <geom name="lid192" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 0.0145 0.0470" material="lid"/>
+      <geom name="lid193" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0145 0.0470" material="lid"/>
+      <geom name="lid194" type="box" size="0.0063 0.0005 0.0030" pos="-0.0877 0.0155 0.0470" material="lid"/>
+      <geom name="lid195" type="box" size="0.0091 0.0005 0.0030" pos="-0.0256 0.0155 0.0470" material="lid"/>
+      <geom name="lid196" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 0.0155 0.0470" material="lid"/>
+      <geom name="lid197" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0155 0.0470" material="lid"/>
+      <geom name="lid198" type="box" size="0.0067 0.0005 0.0030" pos="-0.0873 0.0165 0.0470" material="lid"/>
+      <geom name="lid199" type="box" size="0.0094 0.0005 0.0030" pos="-0.0259 0.0165 0.0470" material="lid"/>
+      <geom name="lid200" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 0.0165 0.0470" material="lid"/>
+      <geom name="lid201" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0165 0.0470" material="lid"/>
+      <geom name="lid202" type="box" size="0.0071 0.0005 0.0030" pos="-0.0869 0.0175 0.0470" material="lid"/>
+      <geom name="lid203" type="box" size="0.0098 0.0005 0.0030" pos="-0.0263 0.0175 0.0470" material="lid"/>
+      <geom name="lid204" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 0.0175 0.0470" material="lid"/>
+      <geom name="lid205" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0175 0.0470" material="lid"/>
+      <geom name="lid206" type="box" size="0.0075 0.0005 0.0030" pos="-0.0865 0.0185 0.0470" material="lid"/>
+      <geom name="lid207" type="box" size="0.0102 0.0005 0.0030" pos="-0.0267 0.0185 0.0470" material="lid"/>
+      <geom name="lid208" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 0.0185 0.0470" material="lid"/>
+      <geom name="lid209" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0185 0.0470" material="lid"/>
+      <geom name="lid210" type="box" size="0.0080 0.0005 0.0030" pos="-0.0860 0.0195 0.0470" material="lid"/>
+      <geom name="lid211" type="box" size="0.0107 0.0005 0.0030" pos="-0.0272 0.0195 0.0470" material="lid"/>
+      <geom name="lid212" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 0.0195 0.0470" material="lid"/>
+      <geom name="lid213" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0195 0.0470" material="lid"/>
+      <geom name="lid214" type="box" size="0.0085 0.0005 0.0030" pos="-0.0855 0.0205 0.0470" material="lid"/>
+      <geom name="lid215" type="box" size="0.0112 0.0005 0.0030" pos="-0.0277 0.0205 0.0470" material="lid"/>
+      <geom name="lid216" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 0.0205 0.0470" material="lid"/>
+      <geom name="lid217" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0205 0.0470" material="lid"/>
+      <geom name="lid218" type="box" size="0.0090 0.0005 0.0030" pos="-0.0850 0.0215 0.0470" material="lid"/>
+      <geom name="lid219" type="box" size="0.0118 0.0005 0.0030" pos="-0.0283 0.0215 0.0470" material="lid"/>
+      <geom name="lid220" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 0.0215 0.0470" material="lid"/>
+      <geom name="lid221" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0215 0.0470" material="lid"/>
+      <geom name="lid222" type="box" size="0.0097 0.0005 0.0030" pos="-0.0843 0.0225 0.0470" material="lid"/>
+      <geom name="lid223" type="box" size="0.0124 0.0005 0.0030" pos="-0.0289 0.0225 0.0470" material="lid"/>
+      <geom name="lid224" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 0.0225 0.0470" material="lid"/>
+      <geom name="lid225" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0225 0.0470" material="lid"/>
+      <geom name="lid226" type="box" size="0.0104 0.0005 0.0030" pos="-0.0836 0.0235 0.0470" material="lid"/>
+      <geom name="lid227" type="box" size="0.0131 0.0005 0.0030" pos="-0.0296 0.0235 0.0470" material="lid"/>
+      <geom name="lid228" type="box" size="0.0070 0.0005 0.0030" pos="0.0395 0.0235 0.0470" material="lid"/>
+      <geom name="lid229" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0235 0.0470" material="lid"/>
+      <geom name="lid230" type="box" size="0.0112 0.0005 0.0030" pos="-0.0828 0.0245 0.0470" material="lid"/>
+      <geom name="lid231" type="box" size="0.0455 0.0005 0.0030" pos="0.0010 0.0245 0.0470" material="lid"/>
+      <geom name="lid232" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0245 0.0470" material="lid"/>
+      <geom name="lid233" type="box" size="0.0122 0.0005 0.0030" pos="-0.0818 0.0255 0.0470" material="lid"/>
+      <geom name="lid234" type="box" size="0.0465 0.0005 0.0030" pos="0.0000 0.0255 0.0470" material="lid"/>
+      <geom name="lid235" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0255 0.0470" material="lid"/>
+      <geom name="lid236" type="box" size="0.0135 0.0005 0.0030" pos="-0.0805 0.0265 0.0470" material="lid"/>
+      <geom name="lid237" type="box" size="0.0477 0.0005 0.0030" pos="-0.0012 0.0265 0.0470" material="lid"/>
+      <geom name="lid238" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0265 0.0470" material="lid"/>
+      <geom name="lid239" type="box" size="0.0154 0.0005 0.0030" pos="-0.0786 0.0275 0.0470" material="lid"/>
+      <geom name="lid240" type="box" size="0.0496 0.0005 0.0030" pos="-0.0031 0.0275 0.0470" material="lid"/>
+      <geom name="lid241" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0275 0.0470" material="lid"/>
+      <geom name="lid242" type="box" size="0.0703 0.0005 0.0030" pos="-0.0238 0.0285 0.0470" material="lid"/>
+      <geom name="lid243" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0285 0.0470" material="lid"/>
+      <geom name="lid244" type="box" size="0.0703 0.0005 0.0030" pos="-0.0238 0.0295 0.0470" material="lid"/>
+      <geom name="lid245" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0295 0.0470" material="lid"/>
+      <geom name="lid246" type="box" size="0.0703 0.0005 0.0030" pos="-0.0238 0.0305 0.0470" material="lid"/>
+      <geom name="lid247" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0305 0.0470" material="lid"/>
+      <geom name="lid248" type="box" size="0.0703 0.0005 0.0030" pos="-0.0238 0.0315 0.0470" material="lid"/>
+      <geom name="lid249" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0315 0.0470" material="lid"/>
+      <geom name="lid250" type="box" size="0.0703 0.0005 0.0030" pos="-0.0238 0.0325 0.0470" material="lid"/>
+      <geom name="lid251" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0325 0.0470" material="lid"/>
+      <geom name="lid252" type="box" size="0.0703 0.0005 0.0030" pos="-0.0238 0.0335 0.0470" material="lid"/>
+      <geom name="lid253" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0335 0.0470" material="lid"/>
+      <geom name="lid254" type="box" size="0.0703 0.0005 0.0030" pos="-0.0238 0.0345 0.0470" material="lid"/>
+      <geom name="lid255" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0345 0.0470" material="lid"/>
+      <geom name="lid256" type="box" size="0.0703 0.0005 0.0030" pos="-0.0238 0.0355 0.0470" material="lid"/>
+      <geom name="lid257" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0355 0.0470" material="lid"/>
+      <geom name="lid258" type="box" size="0.0703 0.0005 0.0030" pos="-0.0238 0.0365 0.0470" material="lid"/>
+      <geom name="lid259" type="box" size="0.0042 0.0005 0.0030" pos="0.0897 0.0365 0.0470" material="lid"/>
+      <geom name="lid260" type="box" size="0.0940 0.0005 0.0030" pos="0.0000 0.0375 0.0470" material="lid"/>
+      <geom name="lid261" type="box" size="0.0940 0.0005 0.0030" pos="0.0000 0.0385 0.0470" material="lid"/>
+      <geom name="lid262" type="box" size="0.0940 0.0005 0.0030" pos="0.0000 0.0395 0.0470" material="lid"/>
+      <geom name="lid263" type="box" size="0.0940 0.0005 0.0030" pos="0.0000 0.0405 0.0470" material="lid"/>
+      <geom name="lid264" type="box" size="0.0940 0.0005 0.0030" pos="0.0000 0.0415 0.0470" material="lid"/>
+      <geom name="lid265" type="box" size="0.0940 0.0005 0.0030" pos="0.0000 0.0425 0.0470" material="lid"/>
+      <geom name="lid266" type="box" size="0.0940 0.0005 0.0030" pos="0.0000 0.0435 0.0470" material="lid"/>
+      <site name="hole_circle" pos="-0.058 0.0 0.0500" size="0.004" rgba="1 1 0 0"/>
+      <site name="hole_square" pos="0.008 0.0 0.0500" size="0.004" rgba="1 1 0 0"/>
+      <site name="hole_rect" pos="0.066 0.0 0.0500" size="0.004" rgba="1 1 0 0"/>
+    </body>
+
+    <body name="circle" pos="-0.25 0.08 0.018">
+      <freejoint name="circle"/>
+      <geom name="circle" type="cylinder" size="0.0215 0.018" rgba="0.9 0.15 0.15 1" condim="3" friction="1 .03 .003"
+        contype="3" conaffinity="1" solref="0.01 1" mass="0.03"/>
+    </body>
+    <body name="square" pos="-0.25 0.0 0.018">
+      <freejoint name="square"/>
+      <geom name="square" type="box" size="0.018 0.018 0.018" rgba="0.15 0.35 0.9 1" condim="3" friction="1 .03 .003"
+        contype="3" conaffinity="1" solref="0.01 1" mass="0.03"/>
+    </body>
+    <body name="rect" pos="-0.25 -0.08 0.018">
+      <freejoint name="rect"/>
+      <geom name="rect" type="box" size="0.013 0.031 0.018" rgba="0.6 0.2 0.85 1" condim="3" friction="1 .03 .003"
+        contype="3" conaffinity="1" solref="0.01 1" mass="0.03"/>
+    </body>
+  </worldbody>
+</mujoco>
