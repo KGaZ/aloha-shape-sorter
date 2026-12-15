@@ -2,29 +2,31 @@
 
 Projekt z przedmiotu AI w robotyce (UAM, 2026). Lewe ramię robota ALOHA 2 w symulacji MuJoCo wkłada losowy klocek (koło, kwadrat, prostokąt) do pasującego otworu z luzem 3,5 mm. Polityka to ACT trenowany w LeRobot 0.6.1.
 
-## Uruchomienie od zera
+## Uruchomienie
 
-macOS (Apple Silicon) i Linux:
+Są dwa sposoby, oba kończą się tym samym menu. Pierwsze uruchomienie pobiera kilka GB bibliotek, więc chwilę trwa. Na Windowsie potrzebna jest karta NVIDIA.
+
+**1. Sam plik startowy.** Pobierz [start.bat](https://github.com/KGaZ/aloha-shape-sorter/blob/main/start.bat) (przycisk „Download raw file”) i kliknij go dwa razy. Plik pobierze resztę projektu do `aloha-shape-sorter` w katalogu domowym i otworzy menu.
+
+Na macOS (Apple Silicon) i Linuksie to samo robi polecenie:
 
 ```bash
 curl -LsSf https://raw.githubusercontent.com/KGaZ/aloha-shape-sorter/main/install.sh | bash
 ```
 
-Windows (PowerShell, karta NVIDIA):
+**2. Git clone.**
 
-```powershell
-irm https://raw.githubusercontent.com/KGaZ/aloha-shape-sorter/main/install.ps1 | iex
+```bash
+git clone https://github.com/KGaZ/aloha-shape-sorter
 ```
 
-Skrypt instaluje [uv](https://docs.astral.sh/uv/) (jeśli go nie ma), pobiera repozytorium do `~/aloha-shape-sorter`, instaluje zależności i otwiera menu. Pierwsze uruchomienie trwa kilka minut.
+Potem w pobranym folderze uruchom `start.bat` (Windows) albo `start.command` (macOS).
 
-Później wystarczy w katalogu projektu:
+W obu przypadkach skrypt sam instaluje [uv](https://docs.astral.sh/uv/), jeśli go nie ma, i potrzebne biblioteki. Menu można też otworzyć ręcznie:
 
 ```bash
 uv run python -m sorter_sim.menu
 ```
-
-albo dwuklik na `start.command` (macOS) lub `start.bat` (Windows).
 
 ## Menu
 
