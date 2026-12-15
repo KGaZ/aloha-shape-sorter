@@ -41,7 +41,7 @@ Menu pokazuje modele i to, czy są już pobrane. Wybrany model pobiera się z Hu
 
 ## Skuteczność a luz otworu
 
-Modele trenowane tylko na luzie 3,5 mm, sprawdzone na otworach od 1 do 10 mm. Luz to szczelina z każdej strony klocka. Każde pole to 60 prób, zapis: zwykły / Lens.
+Modele trenowane na luzie 3,5 mm (Luna na starszej scenie z luzem 2,5-4 mm), sprawdzone na otworach od 1 do 10 mm. Luz to szczelina z każdej strony klocka. Każde pole to 60 prób, zapis: zwykły / Lens.
 
 | Model | 1 mm | 2 mm | 3,5 mm | 5 mm | 6,5 mm | 10 mm |
 |---|---|---|---|---|---|---|
@@ -55,6 +55,7 @@ Modele trenowane tylko na luzie 3,5 mm, sprawdzone na otworach od 1 do 10 mm. Lu
 - Lens pomaga przy małym luzie: przy 2 mm łącznie z 48% na 62%, dla Polarisa 3.5 z 58% na 87%. Od 3,5 mm nie widać istotnej różnicy.
 - Polaris od 5 mm ma 98-100%.
 - Przy 1 mm nawet ekspert ma 63%.
+- Sukces to klocek w pudełku. Od ok. 4 mm może wpaść też do złego otworu, więc wyniki od 5 mm mogą być zawyżone.
 - Pojedynczy wynik z 60 prób ma niepewność do ok. ±12 punktów procentowych.
 
 Wyniki Polarisa w tabeli modeli wyżej są z 90 prób (trzy ziarna), tutaj z 60 (dwa ziarna), stąd drobne różnice przy 3,5 mm.
