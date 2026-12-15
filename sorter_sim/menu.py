@@ -7,6 +7,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MODELE = ROOT / "modele"
 HF_USER = "Jakgal9"
+SCENY = ROOT / "assets/menagerie/aloha"
+ZMIERZONE = (1, 2, 3.5, 5, 6.5, 10)
 
 MODELS = [
     ("Luna 1.0", "Luna-1.0", "act-aloha-sorter/checkpoints/040000", "53%"),
@@ -41,6 +43,27 @@ def pytanie(txt, domyslnie):
     return a or domyslnie
 
 
+def liczba(txt, domyslnie, od, do, krok=1):
+    while True:
+        a = pytanie(f"{txt} ({od}-{do})", domyslnie).replace(",", ".")
+        try:
+            x = float(a)
+        except ValueError:
+            x = None
+        if x is not None and od <= x <= do and x % krok == 0:
+            return x
+        print(f"podaj liczbe od {od} do {do}, co {krok}")
+
+
+def scena(luz):
+    if luz == 3.5:
+        return "sorter.xml"
+    plik = f"sorter_luz{luz}.xml"
+    env = dict(os.environ, LUZ=str(luz / 1000), ROW="0.001" if luz in ZMIERZONE else "0.0005")
+    subprocess.run([sys.executable, "-m", "sorter_sim.gen_scene", str(SCENY / plik)], cwd=ROOT, env=env, check=True, stdout=subprocess.DEVNULL)
+    return plik
+
+
 def tabelka():
     print()
     print("Sorter ksztaltow - ACT na ALOHA")
@@ -60,7 +83,7 @@ def python_do_podgladu():
     return str(mj) if mj.exists() else None
 
 
-def uruchom(ckpt, lens, n, podglad):
+def uruchom(ckpt, plik, co_ile, n, podglad):
     exe = sys.executable
     if podglad:
         exe = python_do_podgladu()
@@ -68,11 +91,11 @@ def uruchom(ckpt, lens, n, podglad):
             print("brak mjpython, odpalam bez podgladu")
             exe, podglad = sys.executable, False
     seed = random.randint(0, 99999)
-    cmd = [exe, "-m", "sorter_sim.eval", str(ckpt), "-n", str(n), "--seed", str(seed)]
+    cmd = [exe, "-m", "sorter_sim.eval", str(ckpt), "-n", str(n), "--seed", str(seed), "--scene", plik]
     if podglad:
         cmd.append("--show")
-    if lens:
-        cmd += ["--ensemble", "0.01"]
+    if co_ile:
+        cmd += ["--ensemble", "0.01", "--co-ile", str(co_ile)]
     print(f"seed {seed}")
     env = dict(os.environ, PYTORCH_ENABLE_MPS_FALLBACK="1")
     subprocess.run(cmd, cwd=ROOT, env=env)
@@ -94,11 +117,13 @@ def main():
                 continue
             ckpt = pobierz(repo)
         lens = pytanie("tryb: 1 zwykly, 2 Lens (temporal ensembling)", "1") == "2"
-        n = pytanie("ile prob", "15")
-        n = int(n) if n.isdigit() else 15
+        co_ile = int(liczba("co ile klatek odpalac model, 1 = w kazdej", "1", 1, 100)) if lens else 0
+        luz = liczba("luz otworu w mm, trening byl na 3.5", "3.5", 1, 12, 0.5)
+        n = int(liczba("ile prob", "15", 1, 1000))
         podglad = pytanie("podglad 3D? t/n", "t").lower() == "t"
-        print(f"\n{nazwa}{' Lens' if lens else ''}, {n} prob\n")
-        uruchom(ckpt, lens, n, podglad)
+        tryb = f" Lens co {co_ile} kl." if lens else ""
+        print(f"\n{nazwa}{tryb}, luz {luz:g} mm, {n} prob\n")
+        uruchom(ckpt, scena(luz), co_ile, n, podglad)
         input("\nenter - powrot do menu")
 
 

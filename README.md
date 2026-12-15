@@ -30,6 +30,11 @@ albo dwuklik na `start.command` (macOS) lub `start.bat` (Windows).
 
 Menu pokazuje modele i to, czy są już pobrane. Wybrany model pobiera się z Hugging Face (ok. 200 MB), a potem można go uruchomić zwykle albo z temporal ensembling (Lens), z podglądem 3D albo bez.
 
+Menu pyta też o:
+
+- luz otworu: od 1 do 12 mm co 0,5 mm (domyślnie 3,5), scena generuje się sama,
+- w trybie Lens: co ile klatek uruchamiać model (domyślnie w każdej, najwyżej co 100). Rzadziej znaczy mniej obliczeń i mniej planów do uśredniania. W `eval.py` to opcja `--co-ile`.
+
 | Model | Opis | Wynik |
 |---|---|---|
 | [Luna 1.0](https://huggingface.co/Jakgal9/Luna-1.0) | pierwszy działający model | 53% |

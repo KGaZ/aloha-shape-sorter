@@ -18,6 +18,38 @@ from sorter_sim.robot import DEFAULT_SCENE, AlohaSim, AlohaSimConfig
 TASK = "Put the block into the matching hole of the shape sorter"
 
 
+class RzadkiLens(ACTTemporalEnsembler):
+    def __init__(self, coeff, chunk_size, co_ile):
+        super().__init__(coeff, chunk_size)
+        self.co_ile = co_ile
+
+    def reset(self):
+        super().reset()
+        self.klatka = 0
+
+    def dodaj(self, plan):
+        if self.ensembled_actions is None:
+            self.ensembled_actions = plan.clone()
+            self.ensembled_actions_count = torch.ones((plan.shape[1], 1), dtype=torch.long, device=plan.device)
+            return
+        w = self.ensemble_weights.to(plan.device)
+        suma = self.ensemble_weights_cumsum.to(plan.device)
+        ile = self.ensembled_actions_count
+        n = len(ile)
+        stare = (self.ensembled_actions * suma[ile - 1] + plan[:, :n] * w[ile]) / suma[ile]
+        self.ensembled_actions = torch.cat([stare, plan[:, n:]], dim=1)
+        self.ensembled_actions_count = torch.cat([ile + 1, torch.ones((plan.shape[1] - n, 1), dtype=torch.long, device=plan.device)])
+
+    def akcja(self, policy, batch):
+        if self.klatka % self.co_ile == 0:
+            self.dodaj(policy.predict_action_chunk(batch))
+        self.klatka += 1
+        act = self.ensembled_actions[:, 0]
+        self.ensembled_actions = self.ensembled_actions[:, 1:]
+        self.ensembled_actions_count = self.ensembled_actions_count[1:]
+        return act
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("ckpt", nargs="?", default="outputs/train/act-aloha-sorter-v3/checkpoints/150000/pretrained_model")
@@ -29,6 +61,7 @@ def main():
     p.add_argument("--block", default=None)
     p.add_argument("--kroki", type=int, default=None)
     p.add_argument("--ensemble", type=float, default=None)
+    p.add_argument("--co-ile", type=int, default=1)
     a = p.parse_args()
 
     dev = torch.device("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
@@ -37,6 +70,12 @@ def main():
         policy.config.temporal_ensemble_coeff = a.ensemble
         policy.config.n_action_steps = 1
         policy.temporal_ensembler = ACTTemporalEnsembler(a.ensemble, policy.config.chunk_size)
+        if a.co_ile != 1:
+            if not 1 <= a.co_ile <= policy.config.chunk_size:
+                p.error(f"--co-ile musi byc od 1 do {policy.config.chunk_size}")
+            lens = RzadkiLens(a.ensemble, policy.config.chunk_size, a.co_ile)
+            policy.temporal_ensembler = lens
+            policy.select_action = lambda batch: lens.akcja(policy, batch)
     elif a.kroki:
         policy.config.n_action_steps = a.kroki
     policy.eval()
