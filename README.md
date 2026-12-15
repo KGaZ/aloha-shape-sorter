@@ -37,7 +37,34 @@ Menu pokazuje modele i to, czy są już pobrane. Wybrany model pobiera się z Hu
 | [Vega 2.5](https://huggingface.co/Jakgal9/Vega-2.5) | najlepszy checkpoint v2 | 73% |
 | [Ikar 2.6](https://huggingface.co/Jakgal9/Ikar-2.6) | przykład przeuczenia | 65% |
 | [Polaris 3.0](https://huggingface.co/Jakgal9/Polaris-3.0) | ekspert ze sprzężeniem zwrotnym, DART, 224 px | 92% (Lens 96%) |
-| [Polaris 3.5](https://huggingface.co/Jakgal9/Polaris-3.5) | Polaris 3.0 trenowany dalej (150k kroków), model końcowy | 96% |
+| [Polaris 3.5](https://huggingface.co/Jakgal9/Polaris-3.5) | Polaris 3.0 trenowany dalej (150k kroków), model końcowy | 96% (Lens 98%) |
+
+## Skuteczność a luz otworu
+
+Modele trenowane tylko na luzie 3,5 mm, sprawdzone na otworach od 1 do 10 mm. Luz to szczelina z każdej strony klocka. Każde pole to 60 prób, zapis: zwykły / Lens.
+
+| Model | 1 mm | 2 mm | 3,5 mm | 5 mm | 6,5 mm | 10 mm |
+|---|---|---|---|---|---|---|
+| Ekspert | 63% | 100% | 100% | 100% | 100% | 100% |
+| Luna 1.0 | 7 / 5% | 20 / 32% | 53 / 62% | 63 / 73% | 83 / 85% | 97 / 98% |
+| Vega 2.0 | 18 / 25% | 43 / 52% | 60 / 70% | 78 / 77% | 87 / 92% | 97 / 92% |
+| Vega 2.5 | 27 / 27% | 52 / 62% | 73 / 70% | 82 / 80% | 85 / 87% | 88 / 92% |
+| Polaris 3.0 | 22 / 45% | 68 / 77% | 90 / 93% | 100 / 100% | 100 / 100% | 100 / 100% |
+| Polaris 3.5 | 43 / 42% | 58 / 87% | 98 / 98% | 100 / 98% | 100 / 98% | 100 / 100% |
+
+- Lens pomaga przy małym luzie: przy 2 mm łącznie z 48% na 62%, dla Polarisa 3.5 z 58% na 87%. Od 3,5 mm nie widać istotnej różnicy.
+- Polaris od 5 mm ma 98-100%.
+- Przy 1 mm nawet ekspert ma 63%.
+- Pojedynczy wynik z 60 prób ma niepewność do ok. ±12 punktów procentowych.
+
+Wyniki Polarisa w tabeli modeli wyżej są z 90 prób (trzy ziarna), tutaj z 60 (dwa ziarna), stąd drobne różnice przy 3,5 mm.
+
+Scenę z innym luzem (w metrach) generuje `gen_scene.py`, np. w bashu:
+
+```bash
+LUZ=0.002 uv run python sorter_sim/gen_scene.py assets/menagerie/aloha/sorter_luz2.0.xml
+uv run python -m sorter_sim.eval modele/Polaris-3.5 -n 30 --seed 1000 --scene sorter_luz2.0.xml --ensemble 0.01
+```
 
 ## Struktura
 
